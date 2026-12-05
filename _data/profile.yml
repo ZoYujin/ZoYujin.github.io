@@ -53,6 +53,10 @@ research_themes:
     detail: Allocating learning signal across competing capabilities in multi-task RL (NeurIPS 2026 Workshops)
 
 news:
+  - date: Dec 2026
+    text: In Sydney to present our work on hidden curricula in vision-language RL at NeurIPS 2026.
+  - date: Oct 2026
+    text: Named a Top Reviewer for NeurIPS 2026 and received complimentary conference registration.
   - date: Sep 2026
     text: >
       Our work on hidden curricula in vision-language RL was accepted at two NeurIPS 2026
@@ -69,7 +73,9 @@ publications:
     summary: >
       Online filtering in group-relative RL turns a fixed data mixture into a hidden curriculum;
       the queries that remain gradient-eligible longest are not necessarily the most useful to train on.
-    status: Camera-ready version coming soon
+    links:
+      - label: Camera-ready PDF
+        url: https://openreview.net/pdf?id=GMleXoEnlb
   - venue: ICLR 2026
     title: Memory-Free Continual Learning with Null Space Adaptation for Zero-Shot Vision-Language Models
     authors: Yujin Jo, Taesup Kim
