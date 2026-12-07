@@ -74,8 +74,8 @@ publications:
       Online filtering in group-relative RL turns a fixed data mixture into a hidden curriculum;
       the queries that remain gradient-eligible longest are not necessarily the most useful to train on.
     links:
-      - label: Camera-ready PDF
-        url: https://openreview.net/pdf?id=GMleXoEnlb
+      - label: Preprint PDF
+        url: /assets/pdf/gradient-eligibility-is-not-learning-utility.pdf
   - venue: ICLR 2026
     title: Memory-Free Continual Learning with Null Space Adaptation for Zero-Shot Vision-Language Models
     authors: Yujin Jo, Taesup Kim
