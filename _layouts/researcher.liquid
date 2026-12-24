@@ -84,26 +84,55 @@ layout: default
       </div>
       <div class="researcher-publications">
         {% for publication in profile.publications limit: 3 %}
-          <article class="researcher-publication">
-            <p class="researcher-venue">{{ publication.venue }}</p>
-            <h3>{{ publication.title }}</h3>
-            <p class="researcher-authors">
-              {{ publication.authors | replace: 'Yujin Jo', '<strong>Yujin Jo</strong>' }}
-            </p>
-            <p class="researcher-summary">{{ publication.summary }}</p>
-            {% if publication.links or publication.status %}
-              <p class="researcher-paper-links">
-                {% for link in publication.links %}
-                  <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
-                    {{- link.label }}
-                    <span aria-hidden="true">↗</span></a
-                  >
-                {% endfor %}
-                {% if publication.status %}
-                  <span class="researcher-paper-status">{{ publication.status }}</span>
-                {% endif %}
-              </p>
+          {% assign poster = publication.links | where: 'label', 'Poster' | first %}
+          {% unless poster %}
+            {% assign poster = publication.links | where: 'label', 'Workshop poster' | first %}
+          {% endunless %}
+          {% assign show_poster_preview = false %}
+          {% if publication.poster_preview and poster %}
+            {% assign show_poster_preview = true %}
+          {% endif %}
+          <article class="researcher-publication{% if show_poster_preview %} researcher-publication-with-preview{% endif %}">
+            {% if show_poster_preview %}
+              <a
+                class="researcher-poster-preview researcher-poster-preview--{{ publication.poster_preview }}"
+                href="{{ poster.url | relative_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="{{ poster.url | relative_url }}"
+                  alt="{{ publication.poster_preview_alt | escape }}"
+                  width="{{ publication.poster_width | default: 1280 }}"
+                  height="{{ publication.poster_height | default: 640 }}"
+                  loading="lazy"
+                >
+              </a>
             {% endif %}
+            <div>
+              <p class="researcher-venue">{{ publication.venue }}</p>
+              <h3>{{ publication.title }}</h3>
+              <p class="researcher-authors">
+                {{ publication.authors | replace: 'Yujin Jo', '<strong>Yujin Jo</strong>' }}
+              </p>
+              <p class="researcher-summary">{{ publication.summary }}</p>
+              {% if publication.note %}
+                <p class="researcher-summary">{{ publication.note }}</p>
+              {% endif %}
+              {% if publication.links or publication.status %}
+                <p class="researcher-paper-links">
+                  {% for link in publication.links %}
+                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                      {{- link.label }}
+                      <span aria-hidden="true">↗</span></a
+                    >
+                  {% endfor %}
+                  {% if publication.status %}
+                    <span class="researcher-paper-status">{{ publication.status }}</span>
+                  {% endif %}
+                </p>
+              {% endif %}
+            </div>
           </article>
         {% endfor %}
       </div>

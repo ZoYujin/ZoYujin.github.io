@@ -225,6 +225,54 @@
   }
 }
 
+.researcher-publication-with-preview {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+}
+
+.researcher-poster-preview {
+  aspect-ratio: 274 / 151;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.35rem;
+  display: block;
+  margin-top: 0.15rem;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    height: auto;
+    max-width: none;
+    position: absolute;
+    width: 467.15%;
+  }
+}
+
+.researcher-poster-preview--nusa-cl img {
+  // Frame the SVD diagram at (83, 451) in the 1280 × 640 poster.
+  left: -30.29%;
+  top: -298.68%;
+}
+
+.researcher-poster-preview--acg img {
+  // Frame the 256 × 141 attention diagram at (400, 216) in the poster.
+  left: -156.25%;
+  top: -153.19%;
+  width: 500%;
+}
+
+.researcher-poster-preview--hidden-curricula {
+  aspect-ratio: 388 / 140;
+
+  img {
+    // Frame the accuracy and token-count charts at (32, 725) in the portrait poster.
+    left: -8.25%;
+    top: -517.86%;
+    width: 206.19%;
+  }
+}
+
 .researcher-venue {
   color: var(--global-theme-color);
   font-size: 0.78rem;
@@ -347,6 +395,15 @@
 }
 
 @media (max-width: 520px) {
+  .researcher-publication-with-preview {
+    gap: 0.7rem;
+    grid-template-columns: 1fr;
+  }
+
+  .researcher-poster-preview {
+    width: 9rem;
+  }
+
   .researcher-shell {
     padding-bottom: 2rem;
   }

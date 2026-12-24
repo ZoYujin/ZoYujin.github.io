@@ -22,13 +22,14 @@ links:
 
 intro:
   - >
-    I am a Ph.D. candidate in Data Science at Seoul National University, advised by
+    I’m a Ph.D. candidate at Seoul National University, advised by
     [Prof. Taesup Kim](https://snu-laal.com/) in the Learning and Adaptation Algorithms Lab.
   - >
-    I study post-training of multimodal foundation models: how they acquire new capabilities
-    without losing existing ones, and whether their reasoning stays grounded in visual evidence.
-    Most recently, I completed a five-month research internship at LG AI Research's EXAONE Lab,
-    where I studied reinforcement-learning post-training for general-purpose vision-language models.
+    I study how multimodal foundation models learn from experience and which behaviors they acquire,
+    retain, or lose as they adapt. During a five-month research internship at LG AI Research’s
+    EXAONE Lab, I studied reinforcement-learning post-training for general-purpose vision-language
+    models. My current focus is on self-improving AI systems that learn continually and develop
+    skills that transfer to new tasks.
   - >
     Before entering research, I worked as a journalist at The Chosun Ilbo. In both journalism and
     research, I have been happiest in conversations that help us understand one another and explore
@@ -36,68 +37,85 @@ intro:
 
 availability: I am looking for research internships for Summer 2027.
 
-research_intro: >
-  My work studies tensions in foundation-model training: preserving old knowledge while acquiring
-  new capabilities, following language priors while remaining grounded in visual evidence, and
-  allocating learning signal across competing capabilities.
+research_intro: How can we guide what vision-language models learn and what they rely on when they reason?
 
 research_themes:
   - left: Prior knowledge
     right: New knowledge
-    detail: Continual learning without replay or parameter growth (ICLR 2026)
+    detail: Learn new tasks while preserving zero-shot capabilities, without replay or parameter growth. (ICLR 2026)
   - left: Language priors
     right: Visual evidence
-    detail: Training-free attention steering against hallucination (CVPR 2026 Findings)
-  - left: Reasoning-heavy tasks
-    right: Perception-heavy tasks
-    detail: Allocating learning signal across competing capabilities in multi-task RL (NeurIPS 2026 Workshops)
+    detail: Steer attention at inference time to ground answers in visual evidence, without additional training. (CVPR 2026 Findings)
+  - left: Gradient eligibility
+    right: Learning utility
+    detail: >
+      In vision-language RL, examples that keep receiving updates don’t necessarily yield larger gains
+      on held-out evaluations. (ICLR 2027)
 
 news:
   - date: Dec 2026
-    text: In Sydney to present our work on hidden curricula in vision-language RL at NeurIPS 2026.
+    text: The extended version of our hidden curricula paper was accepted at ICLR 2027!
+  - date: Dec 2026
+    text: Presented our hidden curricula work at the VLM4RWD and Pre-to-Post workshops at NeurIPS 2026 in Sydney.
   - date: Oct 2026
-    text: Named a Top Reviewer for NeurIPS 2026 and received complimentary conference registration.
-  - date: Sep 2026
-    text: >
-      Our work on hidden curricula in vision-language RL was accepted at two NeurIPS 2026
-      workshops, VLM4RWD (Poster) and Pre-to-Post.
+    text: NeurIPS 2026 Top Reviewer (complimentary registration).
   - date: Aug 2026
-    text: Finished my research internship at LG AI Research's EXAONE Lab.
-  - date: 2026
-    text: NuSA-CL was accepted at ICLR 2026, and ACG was accepted at CVPR 2026 Findings.
+    text: Wrapped up my research internship at LG AI Research's EXAONE Lab.
+  - date: Jun 2026
+    text: ACG was presented at the CVPR 2026 Findings poster session in Denver.
+  - date: Apr 2026
+    text: Presented my first Ph.D. paper, NuSA-CL, at ICLR 2026 in Rio.
 
 publications:
-  - venue: NeurIPS 2026 Workshops
-    title: "When Learning Signals Persist: Hidden Curricula in Vision-Language Reinforcement Learning"
+  - venue: ICLR 2027
+    title: "Gradient Eligibility Is Not Learning Utility: Hidden Curricula in Vision-Language RL"
     authors: Yujin Jo, Hyunjik Jo, Yireun Kim, Jinsik Lee, Taesup Kim
+    poster_preview: hidden-curricula
+    poster_preview_alt: "View the NeurIPS workshop poster: lower-demand queries yielded higher accuracy with fewer generated tokens"
+    poster_width: 800
+    poster_height: 1115
     summary: >
-      Online filtering in group-relative RL turns a fixed data mixture into a hidden curriculum;
-      the queries that remain gradient-eligible longest are not necessarily the most useful to train on.
+      Does a persistent learning signal mean there’s more to learn? Dynamic sampling creates a hidden curriculum
+      by giving some queries more updates. In a matched comparison, queries that elicited shorter reasoning
+      from a probe model yielded higher held-out accuracy with fewer generated tokens during training.
+    note: LG AI Research (EXAONE Lab) collaboration · NeurIPS 2026 Workshops
     links:
-      - label: Preprint PDF
-        url: /assets/pdf/gradient-eligibility-is-not-learning-utility.pdf
+      - label: Paper
+        url: https://arxiv.org/abs/2612.09666
+      - label: Workshop poster
+        url: /assets/pdf/hidden-curricula-neurips-2026-workshop-poster.png
   - venue: ICLR 2026
     title: Memory-Free Continual Learning with Null Space Adaptation for Zero-Shot Vision-Language Models
     authors: Yujin Jo, Taesup Kim
+    poster_preview: nusa-cl
+    poster_preview_alt: "View the NuSA-CL poster: SVD separates principal and approximate null spaces"
     summary: >
-      Treats low-energy spectral directions as writable capacity, enabling continual adaptation
-      without replay, a teacher model, task-specific modules, or parameter growth.
+      Where should new updates go to preserve what a model already knows? NuSA-CL updates vision-language
+      models along underused directions in their weights, letting them learn new tasks while preserving
+      zero-shot capabilities without replay or parameter growth.
     links:
       - label: Paper
         url: https://arxiv.org/abs/2510.21175
       - label: Code
         url: https://github.com/ZoYujin/NuSA-CL
+      - label: Poster
+        url: /assets/pdf/nusa-cl-iclr-2026-poster.png
   - venue: CVPR 2026 Findings
     title: Attention-space Contrastive Guidance for Efficient Hallucination Mitigation in LVLMs
     authors: Yujin Jo, Sangyoon Bae, Taesup Kim
+    poster_preview: acg
+    poster_preview_alt: "View the ACG poster: contrasting image-conditioned and masked text-only attention in a single pass"
     summary: >
-      A single-pass, training-free method that contrasts vision-conditioned and text-only
-      attention paths to keep answers grounded in visual evidence.
+      How can a model stay grounded when a plausible answer conflicts with what’s in the image? ACG contrasts
+      image-conditioned attention with a masked text-only approximation, reducing hallucinations in a
+      single forward pass without additional training.
     links:
       - label: Paper
         url: https://arxiv.org/abs/2601.13707
       - label: Code
         url: https://github.com/ZoYujin/ACG
+      - label: Poster
+        url: /assets/pdf/acg-cvpr-2026-findings-poster.png
   - venue: WACV 2025
     title: Retaining and Enhancing Pre-trained Knowledge in Vision-Language Models with Prompt Ensembling
     authors: Donggeun Kim*, Yujin Jo*, Myungjoo Lee*, Taesup Kim (* equal contribution)
@@ -136,7 +154,7 @@ education:
     role: B.S. in Electrical Engineering
 
 recognition:
-  - Reviewer for NeurIPS 2026 and ICLR 2027
+  - NeurIPS 2026 Top Reviewer · ICLR 2027 Reviewer
   - Lecture & Research Scholarship, Seoul National University (2023, 2024)
   - KAIST Presidential Fellowship (2012 - 2016)
   - Talent Medal of Korea, awarded by the President of the Republic of Korea (2011)
