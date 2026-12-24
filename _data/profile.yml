@@ -23,17 +23,16 @@ links:
 intro:
   - >
     I’m a Ph.D. candidate at Seoul National University, advised by
-    [Prof. Taesup Kim](https://snu-laal.com/) in the Learning and Adaptation Algorithms Lab.
+    Prof. Taesup Kim in the Learning and Adaptation Algorithms Lab.
   - >
     I study how multimodal foundation models learn from experience and which behaviors they acquire,
-    retain, or lose as they adapt. During a five-month research internship at LG AI Research’s
+    retain, or lose as they adapt. During a research internship at LG AI Research’s
     EXAONE Lab, I studied reinforcement-learning post-training for general-purpose vision-language
     models. My current focus is on self-improving AI systems that learn continually and develop
     skills that transfer to new tasks.
   - >
-    Before entering research, I worked as a journalist at The Chosun Ilbo. In both journalism and
-    research, I have been happiest in conversations that help us understand one another and explore
-    the world and intelligence, whether human or artificial.
+    Before entering research, I worked as a journalist at The Chosun Ilbo for nearly four years.
+    I enjoy asking questions and writing about what I learn. [Let’s chat!](mailto:joyujin1015@snu.ac.kr)
 
 availability: I am looking for research internships for Summer 2027.
 
@@ -127,15 +126,21 @@ publications:
         url: https://arxiv.org/abs/2412.07077
 
 experience:
-  - organization: LG AI Research, EXAONE Lab
+  - organization: LG AI Research
+    organization_url: https://www.lgresearch.ai/
+    organization_unit: EXAONE Lab
     period: Mar - Aug 2026
     role: Research Intern
-    detail: RL post-training for general-purpose vision-language models.
+    detail: >
+      Studied RL post-training for general-purpose vision-language models, leading to our
+      [ICLR 2027 paper](https://arxiv.org/abs/2612.09666).
   - organization: Learning and Adaptation Algorithms Lab, SNU
+    organization_url: https://snu-laal.com/
     period: Sep 2022 - Present
     role: Graduate Researcher
     detail: Reliable and efficient adaptation and post-training of vision-language models.
   - organization: The Chosun Ilbo
+    organization_url: https://www.chosun.com/english/
     period: Dec 2018 - Aug 2022
     role: Journalist
     detail: Reported primarily on social affairs, with additional coverage of technology and science.
@@ -143,15 +148,22 @@ experience:
 education:
   - organization: Seoul National University
     period: Sep 2024 - Feb 2028 (Expected)
-    role: Ph.D. Candidate in Data Science
-    detail: "Advisor: Prof. Taesup Kim · GPA: 4.25/4.3"
+    role_prefix: Ph.D. Candidate in
+    role: Data Science
+    role_url: https://gsds.snu.ac.kr/
+    detail: >
+      Advisor: [Prof. Taesup Kim](https://scholar.google.com/citations?user=7V7yNeoAAAAJ&hl=en) · GPA: 4.25/4.3
   - organization: Seoul National University
     period: Sep 2022 - Aug 2024
-    role: M.S. in Data Science
+    role_prefix: M.S. in
+    role: Data Science
+    role_url: https://gsds.snu.ac.kr/
     detail: "Thesis: Group-wise Prompt Learning for Vision-Language Models · GPA: 4.06/4.3"
   - organization: Korea Advanced Institute of Science and Technology (KAIST)
     period: Feb 2012 - Feb 2018
-    role: B.S. in Electrical Engineering
+    role_prefix: B.S. in
+    role: Electrical Engineering
+    role_url: https://ee.kaist.ac.kr/
 
 recognition:
   - NeurIPS 2026 Top Reviewer · ICLR 2027 Reviewer

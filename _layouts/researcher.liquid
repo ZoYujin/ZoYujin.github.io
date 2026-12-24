@@ -144,10 +144,19 @@ layout: default
         {% for item in profile.experience %}
           <div class="researcher-entry">
             <div>
-              <h3>{{ item.organization }}</h3>
+              <h3>
+                {%- if item.organization_url -%}
+                  <a href="{{ item.organization_url | escape }}">{{ item.organization }}</a>
+                {%- else -%}
+                  {{ item.organization }}
+                {%- endif -%}
+                {%- if item.organization_unit -%}
+                  , {{ item.organization_unit }}
+                {%- endif -%}
+              </h3>
               <p>{{ item.role }}</p>
               {% if item.detail %}
-                <p class="researcher-entry-detail">{{ item.detail }}</p>
+                <div class="researcher-entry-detail">{{ item.detail | markdownify }}</div>
               {% endif %}
             </div>
             <time>{{ item.period }}</time>
@@ -163,9 +172,16 @@ layout: default
           <div class="researcher-entry">
             <div>
               <h3>{{ item.organization }}</h3>
-              <p>{{ item.role }}</p>
+              <p>
+                {% if item.role_prefix %}{{ item.role_prefix }} {% endif %}
+                {% if item.role_url %}
+                  <a href="{{ item.role_url | escape }}">{{ item.role }}</a>
+                {% else %}
+                  {{ item.role }}
+                {% endif %}
+              </p>
               {% if item.detail %}
-                <p class="researcher-entry-detail">{{ item.detail }}</p>
+                <div class="researcher-entry-detail">{{ item.detail | markdownify }}</div>
               {% endif %}
             </div>
             <time>{{ item.period }}</time>
