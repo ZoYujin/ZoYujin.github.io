@@ -92,7 +92,7 @@ ninja.data = [{
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("/assets/pdf/CV_YujinJo_261006.pdf", "_blank");
+          window.open("/assets/pdf/CV_YujinJo.pdf", "_blank");
         },
       },{
         id: 'social-email',
